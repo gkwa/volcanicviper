@@ -91,7 +91,11 @@ Skip an entry when the target already contains one with the same header timestam
 
 A later memo supersedes an earlier one only when it reads as a restatement or correction of the same fact.
 
-When it does, keep the later entry and drop the earlier one.
+When it does, keep both entries, because the earlier one is the mistake that the later one visibly corrects.
+
+Never drop the earlier entry, since the voice memo pipeline's reconciliation fails on any routed entry that is filed nowhere in the vault.
+
+Route the later entry as it is, untagged when it only corrects, and let its own wording say that it supersedes.
 
 Two entries at or near the same timestamp that record different facts both stay — same-minute timing alone never implies override.
 
