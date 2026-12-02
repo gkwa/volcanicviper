@@ -142,6 +142,14 @@ Apply weight notation rules as entries land in the target.
 
 Add event_time tags to entries that record discrete bake actions, per the [[zephyr]] skill.
 
+## Follow With Bake Log Photos
+
+When routing was asked for directly in the session and it routed at least one Zephyr entry, run the [[bake-log-photos]] skill after the commits below, with no further ask.
+
+Skip it when no Zephyr entry was routed, and skip it when [[bake-log-photos]] finds no new photos to place.
+
+Routing inside the voice memo pipeline does not trigger this step here, because the [[transcribe-voice-memos]] skill owns the follow-up for that path.
+
 ## Commit
 
 Commit each modified bake log, one commit per file.

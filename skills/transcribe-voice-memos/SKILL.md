@@ -166,6 +166,16 @@ Read the router logs only when `audit.jsonl` shows an outcome that needs explain
 
 Even then, report what the router decided and why, never the body it decided about.
 
+## Follow with bake log photos
+
+When the run's `audit.jsonl` shows at least one entry routed by the Zephyr router, invoke the bake-log-photos skill after the run finishes, with no further ask.
+
+Skip it when the run routed no Zephyr entry, and skip it when bake-log-photos finds no new photos to place.
+
+When a short phrase also asks for triage, run bake-log-photos after the triage.
+
+Say in one line whether the photo step ran, and what it placed.
+
 ## The shape of a finished run
 
 State the outcome as counts by disposition, then one line per entry only where an entry went somewhere a count does not identify:
