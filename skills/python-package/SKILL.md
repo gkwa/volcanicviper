@@ -42,10 +42,26 @@ build-backend = "hatchling.build"
 preview = true
 
 [tool.ruff.lint]
-select = ["F", "E", "W"]
-extend-select = ["I"]
+select = ["ALL"]
+ignore = [
+    "COM812", # conflicts with ruff format
+    "D203",   # conflicts with D211
+    "D213",   # conflicts with D212
+]
 extend-safe-fixes = ["F401", "F841"]
 ```
+
+## Ruff Rule Policy
+
+Start every new project with `select = ["ALL"]`.
+
+Back off one rule code at a time, only after it fires and proves too pedantic for the project, by adding it to `ignore` with a short comment saying why.
+
+Never narrow `select` back to a hand-picked list, and never ignore a whole rule family such as `"D"` when a single code would do.
+
+Prefer a per-line `# noqa: <code>` when a rule is right in general but wrong in one spot.
+
+When working in an existing project whose ruff config selects less than `ALL`, tell the user rather than silently linting with the narrower set.
 
 ## Lint and Format
 
