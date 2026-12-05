@@ -1,6 +1,6 @@
 ---
 name: youtube-transcript-note
-description: Create a structured Obsidian vault note from a YouTube video transcript — fetches captions with timestamps, cleans the text, divides into sections, adds a TOC and per-section video links, takes the thumbnail URL directly, and commits. Use when the user shares a YouTube URL and wants a full transcript note in the vault.
+description: Create a structured Obsidian vault note from a YouTube video transcript — fetches captions with timestamps, cleans the text, divides into sections, adds per-section video links, takes the thumbnail URL directly, and commits. Use when the user shares a YouTube URL and wants a full transcript note in the vault.
 ---
 
 ## YouTube Transcript Note Workflow
@@ -16,7 +16,7 @@ Run `benevolentbadger` with SRT format to get captions with timestamps:
 uv run --no-active --project /Users/mtm/pdev/taylormonacelli/benevolentbadger benevolentbadger --format srt "<youtube_url>"
 ```
 
-Save the full SRT output — you will need the timestamps in step 5.
+Save the full SRT output — you will need the timestamps in step 3.
 
 Also run with plain text to get the raw transcript for cleaning:
 
@@ -64,19 +64,7 @@ https://youtu.be/<VIDEO_ID>?t=<seconds>s
 First sentence of section.
 ```
 
-### Step 4: Build the TOC
-
-At the top of the body (before the first `##` section), add a table of contents using Obsidian wikilink heading format — not standard markdown anchors:
-
-```
-## Table of contents
-
-- [[#Section one]]
-- [[#Section two]]
-- [[#Section three]]
-```
-
-### Step 5: Take the thumbnail URL directly
+### Step 4: Take the thumbnail URL directly
 
 YouTube already hosts the thumbnail at a stable URL, so do not run the `social-to-imgur` skill here.
 
@@ -84,7 +72,7 @@ Build the URL from the video id: `https://i.ytimg.com/vi/<VIDEO_ID>/maxresdefaul
 
 The Imgur round trip adds nothing for YouTube and runs into the egress-IP 429. Instagram and other platforms with expiring CDN URLs still need the upload.
 
-### Step 6: Derive the vault filename
+### Step 5: Derive the vault filename
 
 Convert the video title to a vault-safe filename:
 
@@ -95,7 +83,7 @@ Convert the video title to a vault-safe filename:
 Prefix with the channel/creator name when it helps distinguish the note.
 Example: `tasty kitchen cast iron skillet care and cooking.md`
 
-### Step 7: Write the vault note
+### Step 6: Write the vault note
 
 Write the note to `/Users/mtm/Documents/Obsidian Vault/<filename>.md` with this structure:
 
@@ -112,11 +100,6 @@ https://youtu.be/<VIDEO_ID>
 
 <intro sentences — any content before the first natural section break>
 
-## Table of contents
-
-- [[#Section one]]
-...
-
 ## Section one
 
 https://youtu.be/<VIDEO_ID>?t=<seconds>s
@@ -132,12 +115,13 @@ https://youtu.be/<VIDEO_ID>?t=<seconds>s
 
 Rules:
 - No `# Title` heading — the filename is the title in Obsidian
+- No table of contents — Obsidian's outline sidebar already lists the `##` sections
 - Tags: use only pre-existing vault tags; do not mint new ones without user approval
 - One sentence per line, blank line between sentences throughout
 - No italics or bold anywhere in the file
 - Link named products to their local vault page (e.g. `[[flaxseed oil]]`) if one exists, or to a Google Image Search URL otherwise
 
-### Step 8: Commit
+### Step 7: Commit
 
 Stage and commit the new file:
 
@@ -148,7 +132,7 @@ git commit -m "Add <short topic> note from YouTube transcript"
 
 Run each git command as a separate Bash call (no chaining with &&).
 
-### Step 9: Apply recipe cleanup (cooking/recipe content only)
+### Step 8: Apply recipe cleanup (cooking/recipe content only)
 
 Assess whether the video content is recipe or cooking-focused by examining any of the following signals:
 
