@@ -176,6 +176,14 @@ When a short phrase also asks for triage, run bake-log-photos after the triage.
 
 Say in one line whether the photo step ran, and what it placed.
 
+## Resolve sync conflicts
+
+Writing to the vault while Syncthing is syncing can leave conflict copies behind.
+
+After every run, once all vault writes are committed, including those from triage and bake-log-photos, invoke the resolve-sync-conflicts skill with no further ask.
+
+If there are no conflicts, say nothing about it.
+
 ## The shape of a finished run
 
 State the outcome as counts by disposition, then one line per entry only where an entry went somewhere a count does not identify:
