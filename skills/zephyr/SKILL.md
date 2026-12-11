@@ -230,6 +230,35 @@ Example entry without tag (measurement only):
 For Zephyr 4-2, the initial dough volume is 2100 ml.
 ```
 
+## bulk_start Tag
+
+Exactly one entry per bake log is the bulk ferment start, and it carries a second inline tag on its own line, right after its event_time tag:
+
+```
+`event_time: YYYY-MM-DDTHH:MM:00`
+`bulk_start: true`
+```
+
+Funnyflamingo and notify_ferment.py read this tag to find the bulk start, so a wrong or missing tag stops the notifications.
+
+Decide which entry it is by meaning, never by keyword.
+
+The bulk start is the entry reporting that the flour or the last ingredient was just mixed in, so bulk fermentation begins now.
+
+An entry that merely mentions bulk fermentation does not qualify, even when it also contains "start" inside a word such as "starter".
+
+Example of an entry that is not the bulk start: "the starter looks like it's ready, otherwise the bulk fermentation will push the pre-shape too early".
+
+Example of the bulk start: "we just added the flour to the wet mixture, so bulk fermentation starts now".
+
+Give the tag to the entry whose event_time is the moment the dough began its bulk.
+
+If two entries both plausibly report the start, such as a correction that restates the first, tag the one the bake log's own later entries and measurements are anchored to, and put the other in the questions asked together at the end of the run.
+
+If no entry reports the start yet, tag nothing.
+
+Never move a tag that is already present unless the user says it is wrong.
+
 ## Starter Peak Duration
 
 Each bake log contains a `## Starter peak duration` section with a YAML block:
@@ -275,7 +304,8 @@ To add event_time tags to a bake log:
 2. For each Zephyr entry, decide if it records a specific action (see list above)
 3. If yes, append the event_time tag after the last line of the body
 4. Use the body time when stated; use the header time otherwise
-5. Commit after all tags are added
+5. Add the bulk_start tag to the one entry that is the bulk ferment start (see the bulk_start Tag section)
+6. Commit after all tags are added
 
 To update the Starter peak duration block:
 
@@ -286,7 +316,7 @@ To update the Starter peak duration block:
 
 ## Components
 
-This skill is the shared core: the scheme itself, filename resolution, weight notation, event_time tags, the Starter peak duration block, and parameter precedence.
+This skill is the shared core: the scheme itself, filename resolution, weight notation, event_time tags, the bulk_start tag, the Starter peak duration block, and parameter precedence.
 
 The verbs that act on a bake log are separate skills, each independently invocable and each swappable without changing the core scheme.
 
@@ -312,7 +342,7 @@ It covers the bake log's whole standard state, not only the rules this skill own
 
 Run these in order:
 
-1. event_time tags on every entry that records a discrete bake action — this skill
+1. event_time tags on every entry that records a discrete bake action, plus the bulk_start tag on the bulk ferment start entry — this skill
 2. the `## Starter peak duration` block — this skill
 3. the two links at the top of the `## grafana` section — the [[zephyr-grafana-links]] skill
 
