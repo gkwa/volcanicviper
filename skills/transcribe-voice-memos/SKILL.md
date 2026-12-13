@@ -182,7 +182,13 @@ Writing to the vault while Syncthing is syncing can leave conflict copies behind
 
 After every run, once all vault writes are committed, including those from triage and bake-log-photos, invoke the resolve-sync-conflicts skill with no further ask.
 
-If there are no conflicts, say nothing about it.
+Say nothing about it, whether there were no conflicts or every conflict was resolved.
+
+The final reply carries no line about sync conflicts, not even a note that none were found.
+
+Report only an error that stopped a conflict from being resolved, naming the note and the failure.
+
+This quiet applies when the pipeline invokes the skill, so the resolve-sync-conflicts skill keeps its own reporting when someone asks for it directly.
 
 ## The shape of a finished run
 
