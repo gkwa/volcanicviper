@@ -20,6 +20,10 @@ def note_names(vault: pathlib.Path) -> set[str]:
     return {normalize(path.stem) for path in vault.rglob("*.md")}
 
 
+def links(note: pathlib.Path) -> set[str]:
+    return {normalize(target) for target in WIKILINK.findall(note.read_text())}
+
+
 def unresolved_links(note: pathlib.Path, names: set[str]) -> list[str]:
     targets = WIKILINK.findall(note.read_text())
     # an empty target is a link to a heading in the same note

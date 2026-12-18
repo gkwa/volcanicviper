@@ -4,5 +4,6 @@
   "fixture": "fixtures/soup.txt",
   "vault_commit": "0605901254c7e0b72b3711e16c61864e81d4fb23",
   "expected_recipe_notes": 1,
+  "required_links": ["havarti"],
   "results": "results-small.csv"
 }

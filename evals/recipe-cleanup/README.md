@@ -1,6 +1,6 @@
 # recipe-cleanup eval
 
-Does the skill leave every wikilink in its new recipe notes pointing at a note?
+Does the skill leave every wikilink in its new recipe notes pointing at a note, and link the ingredients each case requires?
 
 Each run gets a throwaway vault built from git, and cannot read or write the real one.
 
@@ -26,6 +26,11 @@ uv run --no-active --no-project /Users/mtm/pdev/taylormonacelli/volcanicviper/ev
 - scratch vaults and transcripts stay under `/Users/mtm/.cache/recipe-cleanup-eval`
 
 The run uses the deployed skill in `/Users/mtm/.claude/skills`, so deploy an edit before measuring it.
+
+<!-- score saved runs again, printing only the failures -->
+```
+uv run --no-active --no-project /Users/mtm/pdev/taylormonacelli/volcanicviper/evals/recipe-cleanup/rescore.py /Users/mtm/.cache/recipe-cleanup-eval/20261217-195855-sonnet
+```
 
 ## cut-down test
 

@@ -1,6 +1,6 @@
-timestamp,model,skill_hash,run,recipe_notes,unresolved,passed,resolver_hash,resolver_ran,total_tokens,cost_usd
-2026-12-17T20:28:49,claude-sonnet-5-5,d034dee3,3,1,,1,348355b4,0,603891,0.34
-2026-12-17T20:28:51,claude-sonnet-5-5,d034dee3,1,1,,1,348355b4,0,597999,0.34
-2026-12-17T20:29:28,claude-sonnet-5-5,d034dee3,4,1,,1,348355b4,1,1025675,0.55
-2026-12-17T20:29:31,claude-sonnet-5-5,d034dee3,5,1,,1,348355b4,1,1078861,0.57
-2026-12-17T20:29:32,claude-sonnet-5-5,d034dee3,2,1,,1,348355b4,1,907747,0.42
+timestamp,model,skill_hash,run,recipe_notes,unresolved,passed,resolver_hash,resolver_ran,total_tokens,cost_usd,missing
+2026-12-17T20:28:49,claude-sonnet-5-5,d034dee3,3,1,,0,348355b4,0,603891,0.34,havarti
+2026-12-17T20:28:51,claude-sonnet-5-5,d034dee3,1,1,,0,348355b4,0,597999,0.34,havarti
+2026-12-17T20:29:28,claude-sonnet-5-5,d034dee3,4,1,,1,348355b4,1,1025675,0.55,
+2026-12-17T20:29:31,claude-sonnet-5-5,d034dee3,5,1,,1,348355b4,1,1078861,0.57,
+2026-12-17T20:29:32,claude-sonnet-5-5,d034dee3,2,1,,1,348355b4,1,907747,0.42,

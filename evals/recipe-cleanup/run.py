@@ -13,8 +13,8 @@ import shutil
 import subprocess
 import sys
 
-import check_links
 import metrics
+import score
 import scratch
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -32,6 +32,7 @@ FIELDS = [
     "resolver_ran",
     "total_tokens",
     "cost_usd",
+    "missing",
 ]
 
 
@@ -42,26 +43,6 @@ def skill_hash(name: str) -> str:
         capture_output=True,
         text=True,
     ).stdout[:8]
-
-
-def recipe_notes(vault: pathlib.Path) -> list[pathlib.Path]:
-    """Notes tagged recipe that were not in the baseline commit."""
-    baseline = subprocess.run(
-        ["git", "-C", str(vault), "rev-list", "--max-parents=0", "HEAD"],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
-    subprocess.run(["git", "-C", str(vault), "add", "--all"], check=True)
-    added = subprocess.run(
-        ["git", "-C", str(vault), "diff", "--cached", "--name-only", "-z",
-         "--diff-filter=A", baseline],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.split("\0")
-    paths = [vault / name for name in added if name.endswith(".md")]
-    return [path for path in paths if "- recipe\n" in path.read_text()]
 
 
 def trial(
@@ -81,20 +62,12 @@ def trial(
     )
     scratch.ask(vault, prompt, model)
 
-    notes = recipe_notes(vault)
-    names = check_links.note_names(vault)
-    unresolved = sorted(
-        {link for note in notes for link in check_links.unresolved_links(note, names)}
-    )
-    passed = len(notes) >= case["expected_recipe_notes"] and not unresolved
     return {
         "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
         "skill_hash": skill_hash("recipe-cleanup"),
         "run": number,
-        "recipe_notes": len(notes),
-        "unresolved": ";".join(unresolved),
-        "passed": int(passed),
         "resolver_hash": skill_hash(metrics.RESOLVER),
+        **score.score(vault, case),
         **metrics.read(vault.parent / "transcript.jsonl"),
     }
 
