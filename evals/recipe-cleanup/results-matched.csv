@@ -1,21 +1,21 @@
-timestamp,model,skill_hash,run,recipe_notes,unresolved,passed
-2026-12-17T20:01:14,claude-sonnet-5-5,d034dee3,4,2,havarti,0
-2026-12-17T20:01:19,claude-sonnet-5-5,d034dee3,1,2,,1
-2026-12-17T20:01:46,claude-sonnet-5-5,d034dee3,3,2,havarti,0
-2026-12-17T20:01:52,claude-sonnet-5-5,d034dee3,2,2,,1
-2026-12-17T20:03:20,claude-sonnet-5-5,d034dee3,5,2,,1
-2026-12-17T20:03:35,claude-sonnet-5-5,d034dee3,6,2,,1
-2026-12-17T20:04:00,claude-sonnet-5-5,d034dee3,8,2,havarti,0
-2026-12-17T20:04:19,claude-sonnet-5-5,d034dee3,7,2,,1
-2026-12-17T20:05:22,claude-sonnet-5-5,d034dee3,9,2,better than bouillon roasted chicken base,0
-2026-12-17T20:05:50,claude-sonnet-5-5,d034dee3,11,2,better than bouillon roasted chicken base,0
-2026-12-17T20:06:11,claude-sonnet-5-5,d034dee3,10,2,,1
-2026-12-17T20:06:39,claude-sonnet-5-5,d034dee3,12,2,better than bouillon roasted chicken base,0
-2026-12-17T20:07:14,claude-sonnet-5-5,d034dee3,13,2,better than bouillon roasted chicken base,0
-2026-12-17T20:07:49,claude-sonnet-5-5,d034dee3,14,2,,1
-2026-12-17T20:08:15,claude-sonnet-5-5,d034dee3,15,2,,1
-2026-12-17T20:08:32,claude-sonnet-5-5,d034dee3,16,2,,1
-2026-12-17T20:09:19,claude-sonnet-5-5,d034dee3,17,2,better than bouillon roasted chicken base,0
-2026-12-17T20:09:27,claude-sonnet-5-5,d034dee3,18,2,better than bouillon roasted chicken base;havarti,0
-2026-12-17T20:10:29,claude-sonnet-5-5,d034dee3,20,2,,1
-2026-12-17T20:10:54,claude-sonnet-5-5,d034dee3,19,2,,1
+timestamp,model,skill_hash,run,recipe_notes,unresolved,passed,resolver_hash,resolver_ran,total_tokens,cost_usd
+2026-12-17T20:01:14,claude-sonnet-5-5,d034dee3,4,2,havarti,0,,,,
+2026-12-17T20:01:19,claude-sonnet-5-5,d034dee3,1,2,,1,,,,
+2026-12-17T20:01:46,claude-sonnet-5-5,d034dee3,3,2,havarti,0,,,,
+2026-12-17T20:01:52,claude-sonnet-5-5,d034dee3,2,2,,1,,,,
+2026-12-17T20:03:20,claude-sonnet-5-5,d034dee3,5,2,,1,,,,
+2026-12-17T20:03:35,claude-sonnet-5-5,d034dee3,6,2,,1,,,,
+2026-12-17T20:04:00,claude-sonnet-5-5,d034dee3,8,2,havarti,0,,,,
+2026-12-17T20:04:19,claude-sonnet-5-5,d034dee3,7,2,,1,,,,
+2026-12-17T20:05:22,claude-sonnet-5-5,d034dee3,9,2,better than bouillon roasted chicken base,0,,,,
+2026-12-17T20:05:50,claude-sonnet-5-5,d034dee3,11,2,better than bouillon roasted chicken base,0,,,,
+2026-12-17T20:06:11,claude-sonnet-5-5,d034dee3,10,2,,1,,,,
+2026-12-17T20:06:39,claude-sonnet-5-5,d034dee3,12,2,better than bouillon roasted chicken base,0,,,,
+2026-12-17T20:07:14,claude-sonnet-5-5,d034dee3,13,2,better than bouillon roasted chicken base,0,,,,
+2026-12-17T20:07:49,claude-sonnet-5-5,d034dee3,14,2,,1,,,,
+2026-12-17T20:08:15,claude-sonnet-5-5,d034dee3,15,2,,1,,,,
+2026-12-17T20:08:32,claude-sonnet-5-5,d034dee3,16,2,,1,,,,
+2026-12-17T20:09:19,claude-sonnet-5-5,d034dee3,17,2,better than bouillon roasted chicken base,0,,,,
+2026-12-17T20:09:27,claude-sonnet-5-5,d034dee3,18,2,better than bouillon roasted chicken base;havarti,0,,,,
+2026-12-17T20:10:29,claude-sonnet-5-5,d034dee3,20,2,,1,,,,
+2026-12-17T20:10:54,claude-sonnet-5-5,d034dee3,19,2,,1,,,,

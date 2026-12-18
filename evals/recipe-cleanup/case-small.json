@@ -1,0 +1,8 @@
+{
+  "instructions": "The recipe page is already saved at {fixture}, so read that file and do not fetch the page. Write a new note in the vault. Do not run the outline-headings skill.",
+  "prompt": "https://emilyrnunn.substack.com/p/a-man-friendly-white-bean-and-mozzarella lets run recipe cleanup for the cauliflower leek soup recipe here",
+  "fixture": "fixtures/soup.txt",
+  "vault_commit": "0605901254c7e0b72b3711e16c61864e81d4fb23",
+  "expected_recipe_notes": 1,
+  "results": "results-small.csv"
+}

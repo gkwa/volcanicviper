@@ -1,5 +1,7 @@
 {
+  "instructions": "Fetch web pages through a web-fetch subagent.",
   "prompt": "https://emilyrnunn.substack.com/p/a-man-friendly-white-bean-and-mozzarella lets run recipe cleanup for each recipe here we have access to without the paid tier",
   "vault_commit": "0605901254c7e0b72b3711e16c61864e81d4fb23",
-  "expected_recipe_notes": 2
+  "expected_recipe_notes": 2,
+  "results": "results-matched.csv"
 }

@@ -26,3 +26,19 @@ uv run --no-active --no-project /Users/mtm/pdev/taylormonacelli/volcanicviper/ev
 - scratch vaults and transcripts stay under `/Users/mtm/.cache/recipe-cleanup-eval`
 
 The run uses the deployed skill in `/Users/mtm/.claude/skills`, so deploy an edit before measuring it.
+
+## cut-down test
+
+It cleans up only the soup, from saved text, with no outline pass.
+
+The saved text is someone else's writing, so it stays out of git and is fetched once.
+
+<!-- save the recipe text -->
+```
+uv run --no-active --no-project /Users/mtm/pdev/taylormonacelli/volcanicviper/evals/recipe-cleanup/fetch_fixture.py
+```
+
+<!-- run the cut-down test -->
+```
+uv run --no-active --no-project /Users/mtm/pdev/taylormonacelli/volcanicviper/evals/recipe-cleanup/run.py --case case-small.json --repeat 5 --model sonnet
+```
