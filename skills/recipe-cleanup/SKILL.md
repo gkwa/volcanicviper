@@ -152,6 +152,21 @@ cook until edges begin to set
 10. After writing the file, resolve unresolved ingredient wikilinks by delegating to the `resolve-recipe-ingredient-link` skill — see the "Resolving ingredient wikilinks" formatting rule above
 11. Invoke the `outline-headings` skill on the written note — it is required, not optional, because the source URL, servings, caption and hero image otherwise sit above the first heading with no Outline entry
 12. Confirm the note has a non-empty `pic` frontmatter value and that the same image is embedded directly under the first heading — a recipe note without a hero image is incomplete
+13. Run the ingredient check below on every recipe note written — it is required, and the job is not finished until it prints nothing
+
+## Final ingredient check
+
+```
+uv run --no-active --no-project /Users/mtm/.claude/skills/recipe-cleanup/check_ingredients.py --vault "/Users/mtm/Documents/Obsidian Vault" "/Users/mtm/Documents/Obsidian Vault/<recipe note>.md"
+```
+
+Every ingredient line carries a wikilink to a note that exists.
+
+A web search link is never a substitute for a wikilink on an ingredient line.
+
+A line that names a sub-recipe in the same note links to its heading, as `[[#Heading]]`, rather than to a new product note.
+
+Fix each reported problem with `resolve-recipe-ingredient-link`, including creating a product note when nothing matches, then run the check again.
 
 ## Creator Namespace
 
