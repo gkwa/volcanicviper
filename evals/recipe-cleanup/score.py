@@ -31,10 +31,11 @@ def score(vault: pathlib.Path, case: dict) -> dict[str, str | int]:
     )
     # an ingredient written without a wikilink leaves nothing unresolved to find
     linked = {link for note in notes for link in check_links.links(note)}
+    # each requirement lists the note names that would satisfy it
     missing = sorted(
-        link
-        for link in case["required_links"]
-        if check_links.normalize(link) not in linked
+        names_allowed[0]
+        for names_allowed in case["required_links"]
+        if not linked.intersection(map(check_links.normalize, names_allowed))
     )
     enough = len(notes) >= case["expected_recipe_notes"]
     return {
