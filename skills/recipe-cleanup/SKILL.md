@@ -157,8 +157,10 @@ cook until edges begin to set
 ## Final ingredient check
 
 ```
-uv run --no-active --no-project /Users/mtm/.claude/skills/recipe-cleanup/check_ingredients.py --vault "/Users/mtm/Documents/Obsidian Vault" "/Users/mtm/Documents/Obsidian Vault/<recipe note>.md"
+uv run --no-active --no-project "<skill directory>/check_ingredients.py" --vault "<vault root>" "<recipe note path>"
 ```
+
+`<skill directory>` is the base directory of this skill, and `<vault root>` is the top folder of the vault the note was written to.
 
 Every ingredient line carries a wikilink to a note that exists.
 
