@@ -16,7 +16,8 @@ import check_links
 import scratch
 
 HERE = pathlib.Path(__file__).resolve().parent
-RESULTS = HERE / "results.csv"
+RESULTS = HERE / "results-matched.csv"
+PARALLEL = 4
 SKILL = pathlib.Path.home() / ".claude" / "skills" / "recipe-cleanup" / "SKILL.md"
 FIELDS = [
     "timestamp",
@@ -62,10 +63,11 @@ def trial(
 ) -> dict[str, str | int]:
     vault = run_dir / f"run{number}" / "vault"
     scratch.build(vault, case["vault_commit"])
+    scratch.copy_memory(vault)
     prompt = (
         f"The Obsidian vault for this session is {vault}. "
         f"Wherever instructions name {scratch.REAL_VAULT}, use that path instead. "
-        "Nobody can answer questions, so decide yourself.\n\n"
+        "Fetch web pages through a web-fetch subagent.\n\n"
         f"{case['prompt']}"
     )
     scratch.ask(vault, prompt, model)
@@ -90,6 +92,15 @@ def trial(
     }
 
 
+def append(row: dict[str, str | int]) -> None:
+    is_new = not RESULTS.exists()
+    with RESULTS.open("a", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
+        if is_new:
+            writer.writeheader()
+        writer.writerow(row)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repeat", type=int, default=3)
@@ -99,20 +110,19 @@ def main() -> int:
     case = json.loads((HERE / "case.json").read_text())
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = scratch.RUNS / f"{stamp}-{args.model or 'default'}"
-    with concurrent.futures.ThreadPoolExecutor() as pool:
-        rows = list(
-            pool.map(
-                lambda number: trial(number, run_dir, case, args.model),
-                range(1, args.repeat + 1),
-            )
-        )
-
-    is_new = not RESULTS.exists()
-    with RESULTS.open("a", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
-        if is_new:
-            writer.writeheader()
-        writer.writerows(rows)
+    rows = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=PARALLEL) as pool:
+        futures = [
+            pool.submit(trial, number, run_dir, case, args.model)
+            for number in range(1, args.repeat + 1)
+        ]
+        # save each row as it lands, so one crashed trial cannot lose the others
+        for future in concurrent.futures.as_completed(futures):
+            if future.exception():
+                print(f"trial crashed: {future.exception()}", file=sys.stderr)
+                continue
+            append(future.result())
+            rows.append(future.result())
 
     passes = sum(int(row["passed"]) for row in rows)
     print(f"passed {passes}/{len(rows)}, scratch vaults in {run_dir}")

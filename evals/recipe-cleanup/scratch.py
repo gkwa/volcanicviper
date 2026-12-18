@@ -2,6 +2,8 @@
 
 import io
 import pathlib
+import re
+import shutil
 import subprocess
 import tarfile
 
@@ -9,6 +11,17 @@ HOME = pathlib.Path.home()
 REAL_VAULT = HOME / "Documents" / "Obsidian Vault"
 RUNS = HOME / ".cache" / "recipe-cleanup-eval"
 TIMEOUT_SECONDS = 1800
+
+
+def memory_dir(folder: pathlib.Path) -> pathlib.Path:
+    """Where Claude Code keeps auto-memory for sessions started in folder."""
+    slug = re.sub(r"[^A-Za-z0-9]", "-", str(folder))
+    return HOME / ".claude" / "projects" / slug / "memory"
+
+
+def copy_memory(vault: pathlib.Path) -> None:
+    """Give a trial the same memory the failed session had."""
+    shutil.copytree(memory_dir(REAL_VAULT), memory_dir(vault))
 
 
 def build(vault: pathlib.Path, commit: str) -> None:
@@ -45,6 +58,7 @@ def sandbox_profile(vault: pathlib.Path) -> str:
         "(deny file-write*)"
         f'(allow file-write* {allowed} (regex #"^{HOME}/\\.claude\\.json"))'
         f'(deny file-read* file-write* (subpath "{REAL_VAULT}"))'
+        f'(deny file-write* (subpath "{memory_dir(REAL_VAULT)}"))'
     )
 
 

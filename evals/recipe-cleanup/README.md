@@ -1,0 +1,28 @@
+# recipe-cleanup eval
+
+Does the skill leave every wikilink in its new recipe notes pointing at a note?
+
+Each run gets a throwaway vault built from git, and cannot read or write the real one.
+
+<!-- run three times -->
+```
+uv run --no-active --no-project /Users/mtm/pdev/taylormonacelli/volcanicviper/evals/recipe-cleanup/run.py --repeat 3
+```
+
+<!-- compare another model -->
+```
+uv run --no-active --no-project /Users/mtm/pdev/taylormonacelli/volcanicviper/evals/recipe-cleanup/run.py --repeat 3 --model haiku
+```
+
+<!-- check notes by hand, silent when every link resolves -->
+```
+uv run --no-active --no-project /Users/mtm/pdev/taylormonacelli/volcanicviper/evals/recipe-cleanup/check_links.py --vault "/Users/mtm/Documents/Obsidian Vault" "/Users/mtm/Documents/Obsidian Vault/emilyrnunn creamy cauliflower leek soup with havarti.md"
+```
+
+- `case.json` holds the prompt, the vault commit to start from, and the number of recipe notes expected
+- `results-matched.csv` gets one row per run
+- `results.csv` holds the baseline runs made without memory or a subagent fetch
+- each trial gets a copy of the vault memory, and at most 4 run at a time
+- scratch vaults and transcripts stay under `/Users/mtm/.cache/recipe-cleanup-eval`
+
+The run uses the deployed skill in `/Users/mtm/.claude/skills`, so deploy an edit before measuring it.
