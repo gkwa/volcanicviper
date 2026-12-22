@@ -1,6 +1,6 @@
 ---
 name: youtube-transcript-note
-description: Create a structured Obsidian vault note from a YouTube video transcript — fetches captions with timestamps, cleans the text, divides into sections, adds per-section video links, takes the thumbnail URL directly, and commits. Use when the user shares a YouTube URL and wants a full transcript note in the vault.
+description: Create a structured Obsidian vault note from a YouTube video transcript — fetches captions with timestamps, cleans the text, divides into sections, adds per-section video links and a hero image from the video for each section, takes the thumbnail URL directly, and commits. Use when the user shares a YouTube URL and wants a full transcript note in the vault.
 ---
 
 ## YouTube Transcript Note Workflow
@@ -72,7 +72,49 @@ Build the URL from the video id: `https://i.ytimg.com/vi/<VIDEO_ID>/maxresdefaul
 
 The Imgur round trip adds nothing for YouTube and runs into the egress-IP 429. Instagram and other platforms with expiring CDN URLs still need the upload.
 
-### Step 5: Derive the vault filename
+### Step 5: Grab a hero image for each section
+
+Every section gets its own image, taken from the video during that section.
+
+This needs the upload that the thumbnail does not, because a video frame has no hosted URL.
+
+Download the video into a new empty directory under the job temp directory, keeping the quotes because zsh globs the brackets and parentheses:
+
+```
+uvx --from 'yt-dlp[default]' yt-dlp --js-runtimes node --no-progress --paths <tmp>/video --output 'video.%(ext)s' --format 'bv*[height<=1080]' '<youtube_url>'
+```
+
+Build contact sheets with one frame every 8s:
+
+```
+ffmpeg -loglevel error -i <tmp>/video/video.mp4 -vf 'fps=1/8,scale=320:-1,tile=5x6' -fps_mode passthrough <tmp>/sheet%d.jpg
+```
+
+Read each sheet.
+
+Tiles run left to right, then top to bottom, and tile number k, counting from 0 across all sheets, shows the video at about 8k+4 seconds.
+
+For each section pick one frame between its start time and the next section's start time.
+
+Prefer a frame that shows what the section talks about, such as food, equipment or a diagram, over one showing only the presenter, and avoid half-faded transitions and half-typed captions.
+
+Extract each pick at full resolution:
+
+```
+ffmpeg -loglevel error -ss <seconds> -i <tmp>/video/video.mp4 -frames:v 1 -q:v 2 <tmp>/section<n>.jpg
+```
+
+Read the extracted frames to confirm each one is the intended picture.
+
+Upload them all in one call, which prints each path with its Imgur link:
+
+```
+uv run --no-active --no-project /Users/mtm/.claude/skills/youtube-transcript-note/scripts/upload_images.py <tmp>/section1.jpg <tmp>/section2.jpg
+```
+
+In the note, each image goes under its section's timestamp link, with a few words of alt text describing the picture.
+
+### Step 6: Derive the vault filename
 
 Convert the video title to a vault-safe filename:
 
@@ -83,7 +125,7 @@ Convert the video title to a vault-safe filename:
 Prefix with the channel/creator name when it helps distinguish the note.
 Example: `tasty kitchen cast iron skillet care and cooking.md`
 
-### Step 6: Write the vault note
+### Step 7: Write the vault note
 
 Write the note to `/Users/mtm/Documents/Obsidian Vault/<filename>.md` with this structure:
 
@@ -104,11 +146,15 @@ https://youtu.be/<VIDEO_ID>
 
 https://youtu.be/<VIDEO_ID>?t=<seconds>s
 
+![<what the picture shows>](<imgur_link>)
+
 <sentences>
 
 ## Section two
 
 https://youtu.be/<VIDEO_ID>?t=<seconds>s
+
+![<what the picture shows>](<imgur_link>)
 
 <sentences>
 ```
@@ -121,7 +167,7 @@ Rules:
 - No italics or bold anywhere in the file
 - Link named products to their local vault page (e.g. `[[flaxseed oil]]`) if one exists, or to a Google Image Search URL otherwise
 
-### Step 7: Commit
+### Step 8: Commit
 
 Stage and commit the new file:
 
@@ -132,7 +178,7 @@ git commit -m "Add <short topic> note from YouTube transcript"
 
 Run each git command as a separate Bash call (no chaining with &&).
 
-### Step 8: Apply recipe cleanup (cooking/recipe content only)
+### Step 9: Apply recipe cleanup (cooking/recipe content only)
 
 Assess whether the video content is recipe or cooking-focused by examining any of the following signals:
 
@@ -162,5 +208,5 @@ If the content is not recipe or cooking-focused, skip this step entirely — do 
 After all steps complete, report:
 - The vault note filename
 - The i.ytimg.com thumbnail URL
-- The section breakdown with their video timestamps
+- The section breakdown with their video timestamps and the frame time of each image
 - Whether recipe cleanup was applied
