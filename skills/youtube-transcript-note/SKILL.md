@@ -106,6 +106,14 @@ ffmpeg -loglevel error -ss <seconds> -i <tmp>/video/video.mp4 -frames:v 1 -q:v 2
 
 Read the extracted frames to confirm each one is the intended picture.
 
+As soon as they are confirmed, delete the video, because it runs to hundreds of megabytes and temp directories are not cleared promptly:
+
+```
+find <tmp>/video -type f -delete
+```
+
+Do this even when a later step fails.
+
 Upload them all in one call, which prints each path with its Imgur link:
 
 ```
