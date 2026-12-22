@@ -78,16 +78,22 @@ Every section gets its own image, taken from the video during that section.
 
 This needs the upload that the thumbnail does not, because a video frame has no hosted URL.
 
-Download the video into a new empty directory under the job temp directory, keeping the quotes because zsh globs the brackets and parentheses:
+Create a new directory for the video, and use the path it prints as `<video_dir>`:
 
 ```
-uvx --from 'yt-dlp[default]' yt-dlp --js-runtimes node --no-progress --paths <tmp>/video --output 'video.%(ext)s' --format 'bv*[height<=1080]' '<youtube_url>'
+mktemp -d
+```
+
+Download the video into it, keeping the quotes because zsh globs the brackets and parentheses:
+
+```
+uvx --from 'yt-dlp[default]' yt-dlp --js-runtimes node --no-progress --paths <video_dir> --output 'video.%(ext)s' --format 'bv*[height<=1080][ext=mp4]' '<youtube_url>'
 ```
 
 Build contact sheets with one frame every 8s:
 
 ```
-ffmpeg -loglevel error -i <tmp>/video/video.mp4 -vf 'fps=1/8,scale=320:-1,tile=5x6' -fps_mode passthrough <tmp>/sheet%d.jpg
+ffmpeg -loglevel error -i <video_dir>/video.mp4 -vf 'fps=1/8,scale=320:-1,tile=5x6' -fps_mode passthrough <tmp>/sheet%d.jpg
 ```
 
 Read each sheet.
@@ -101,7 +107,7 @@ Prefer a frame that shows what the section talks about, such as food, equipment 
 Extract each pick at full resolution:
 
 ```
-ffmpeg -loglevel error -ss <seconds> -i <tmp>/video/video.mp4 -frames:v 1 -q:v 2 <tmp>/section<n>.jpg
+ffmpeg -loglevel error -ss <seconds> -i <video_dir>/video.mp4 -frames:v 1 -q:v 2 <tmp>/section<n>.jpg
 ```
 
 Read the extracted frames to confirm each one is the intended picture.
@@ -109,8 +115,10 @@ Read the extracted frames to confirm each one is the intended picture.
 As soon as they are confirmed, delete the video, because it runs to hundreds of megabytes and temp directories are not cleared promptly:
 
 ```
-find <tmp>/video -type f -delete
+rm -f <video_dir>/video.mp4 <video_dir>/video.mp4.part
 ```
+
+Delete only those named files, never with a wildcard or a recursive delete, so that a wrong path cannot take other files with it.
 
 Do this even when a later step fails.
 
