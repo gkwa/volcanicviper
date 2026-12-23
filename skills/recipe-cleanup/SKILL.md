@@ -61,9 +61,11 @@ tags:
 <author source URL>
 ```
 
-The `person` tag applies when the creator is an individual, including one known only by a handle or personal brand.
+Every creator gets the `person` tag, including a business, publication, retailer, or software project.
 
-Leave the front matter off when the creator is an organisation, such as a magazine, retailer, or software project.
+Here `person` means recipe author.
+
+It may be renamed to `creator` later, but use `person` for now.
 
 ## Formatting rules
 
