@@ -44,7 +44,26 @@ Apply the formatting rules below to the recipe content.
   2. If the recipe comes from a major publication (e.g., Bon Appétit, Serious Eats, NYT Cooking, Food Network, Epicurious, Tasty), use the author's name as credited on that publication — the content belongs to the publication, not the individual's personal brand.
   3. If there is no personal domain (e.g., YouTube-only creators), use the author's real name.
 - Use the resolved page name in the `creator` frontmatter wikilink (e.g., `[[budgetbytes]]`)
-- After writing the file, check whether a page named `<page name>.md` exists in the same directory as the recipe file — if it does not exist, create a minimal stub: a file containing `# <page name>` followed by a blank line and the author's source URL (e.g. their YouTube channel URL, website, or wherever the recipe came from)
+- After writing the file, check whether a page named `<page name>.md` exists in the same directory as the recipe file — if it does not exist, create a minimal stub as described under "Author stub pages" below
+
+## Author stub pages
+
+A stub holds front matter, a `# <page name>` heading, and the author's source URL.
+
+```
+---
+tags:
+- person
+---
+
+# <page name>
+
+<author source URL>
+```
+
+The `person` tag applies when the creator is an individual, including one known only by a handle or personal brand.
+
+Leave the front matter off when the creator is an organisation, such as a magazine, retailer, or software project.
 
 ## Formatting rules
 
@@ -148,7 +167,7 @@ cook until edges begin to set
 6. Do not include a `# Title` heading — the filename serves as the page title in Obsidian
 7. For file mode: overwrite the file with the cleaned content and confirm success — do not output the full recipe content to the chat
 8. For URL mode: display the formatted recipe in the chat, then immediately write it to a file without asking — derive the filename from the recipe title using spaces (not hyphens) with a `.md` extension; when the creator is known, prefix the filename with the creator name to avoid collisions between recipes with the same dish name (e.g., `Fast Easy Recipes crepes.md`); save to the same directory as other recipe files in the vault
-9. After writing the file, check whether the creator's page exists in the same directory — if not, create a stub page named `<page name>.md` containing just `# <page name>` (using the resolved page name from the frontmatter rules above)
+9. After writing the file, check whether the creator's page exists in the same directory — if not, create a stub page named `<page name>.md` as described under "Author stub pages" (using the resolved page name from the frontmatter rules above)
 10. After writing the file, resolve unresolved ingredient wikilinks by delegating to the `resolve-recipe-ingredient-link` skill — see the "Resolving ingredient wikilinks" formatting rule above
 11. Invoke the `outline-headings` skill on the written note — it is required, not optional, because the source URL, servings, caption and hero image otherwise sit above the first heading with no Outline entry
 12. Confirm the note has a non-empty `pic` frontmatter value and that the same image is embedded directly under the first heading — a recipe note without a hero image is incomplete
