@@ -1,0 +1,11 @@
+{
+  "name": "gkwa/search-local-books",
+  "version": "0.1.0",
+  "private": false,
+  "summary": "Search the local EPUB books expanded into HTML, selecting the relevant books first. Trigger terms: search local books, search my books, check the books, what do my books say.",
+  "skills": {
+    "search-local-books": {
+      "path": "SKILL.md"
+    }
+  }
+}
