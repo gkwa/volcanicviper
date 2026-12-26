@@ -19,7 +19,7 @@ Carry outputs forward and do not prompt the user between steps unless a step fai
 
 The project is steamysquirrel at /Users/mtm/pdev/taylormonacelli/steamysquirrel
 
-It holds `transcribe.py`, `remove_ads.py`, `words.py`, `episodes_db.py`, `steptime.py` and `paths.py`, and a uv environment with faster-whisper installed.
+It holds `transcribe.py`, `remove_ads.py`, `words.py`, `episodes_db.py`, `youtube_source.py`, `steptime.py` and `paths.py`, and a uv environment with faster-whisper installed.
 
 Everything recorded about an episode lives in the SQLite database /Users/mtm/.local/state/steamysquirrel/episodes.db, in an `episodes` table with the feed metadata and cuts and a `step_events` table with the timings, so no run writes metadata or timing files.
 
@@ -121,13 +121,53 @@ Confirm with `file` that the result is audio and not an error page, and probe th
 
 Compare the downloaded size with the enclosure `length` attribute when the feed provides one, and skip the comparison when the length is 0.
 
-Stop when the file is smaller than the feed length or is not audio.
+When the host refuses the download, such as with a 403 and an HTML page, use the YouTube fallback in step 3a, and do not disguise the client to get past the refusal.
+
+Stop when the file is smaller than the feed length or is not audio for any other reason.
 
 A file larger than the feed length is expected when the host stitches ads in at download time, which Omny and Audioboom feeds do.
 
 In that case the ffprobe duration exceeds the feed duration by roughly the length of the ads, which is the content this skill removes.
 
 Continue, and say in the final report that the size did not match and why.
+
+## Step 3a: YouTube fallback
+
+Use this only when the podcast host refuses the download in step 3.
+
+The video must come from the show's own channel, whose id is the `channel` key in the `[youtube]` table of the show's rules file.
+
+When the show has no channel recorded, find the official channel, confirm it belongs to the show's publisher, and add its id to the rules file.
+
+Run step 3b first, and pass the full `title` and the `feed_duration` it stored, both printed by `episodes_db.py get`.
+
+```
+uv run --no-active --project /Users/mtm/pdev/taylormonacelli/steamysquirrel python /Users/mtm/pdev/taylormonacelli/steamysquirrel/youtube_source.py find <show slug> --title "<title>" --duration <feed duration>
+```
+
+It prints the video URL, and it exits 1 when no video matches both the title and the length.
+
+On exit 1 stop and report that the episode is not on the channel, and never pick a near match by hand.
+
+Download the audio as the `download` step, which writes `episode.m4a`, and use that file wherever a later step says `episode.mp3`.
+
+```
+uv run --no-active --project /Users/mtm/pdev/taylormonacelli/steamysquirrel python /Users/mtm/pdev/taylormonacelli/steamysquirrel/steptime.py run --run-dir <run dir> --step download -- uv run --no-active --project /Users/mtm/pdev/taylormonacelli/steamysquirrel python /Users/mtm/pdev/taylormonacelli/steamysquirrel/youtube_source.py audio <url> <run dir>
+```
+
+Fetch the automatic captions as the `transcribe` step, which writes the same `transcript.json` that step 4 does, and skip step 4 when it succeeds.
+
+```
+uv run --no-active --project /Users/mtm/pdev/taylormonacelli/steamysquirrel python /Users/mtm/pdev/taylormonacelli/steamysquirrel/steptime.py run --run-dir <run dir> --step transcribe -- uv run --no-active --project /Users/mtm/pdev/taylormonacelli/steamysquirrel python /Users/mtm/pdev/taylormonacelli/steamysquirrel/youtube_source.py captions <url> <run dir>
+```
+
+When it exits 1, transcribe `episode.m4a` as in step 4.
+
+Continue with step 4b, and do not compare the file with the feed size or duration, because the YouTube version can leave out breaks and music.
+
+Still look for ads, because a YouTube version can carry its own sponsor reads.
+
+Say in the final report that the audio came from YouTube.
 
 ## Step 3b: Write the episode metadata
 
@@ -305,6 +345,10 @@ Pass each verified block as a `--range START:END` flag, where END can be `end` f
 ```
 uv run --no-active --project /Users/mtm/pdev/taylormonacelli/steamysquirrel python /Users/mtm/pdev/taylormonacelli/steamysquirrel/steptime.py run --run-dir <run dir> --step cut -- uv run --no-active --project /Users/mtm/pdev/taylormonacelli/steamysquirrel python /Users/mtm/pdev/taylormonacelli/steamysquirrel/remove_ads.py <run dir>/transcript.json --audio <run dir>/episode.mp3 --output <run dir>/episode.clean.mp3 --run-dir <run dir> --cover <run dir>/cover --range 35.2:76.3 --range 752.2:923.4
 ```
+
+When there is nothing to cut, pass the single empty range `--range 0:0`, which keeps the whole file and still writes the tags and cover, because leaving out the flag runs the regex helper and cuts whatever it guesses.
+
+In that case pass no `--range` to `finish` in step 8.
 
 Then probe both durations with ffprobe and confirm the difference equals the total of the ranges.
 
