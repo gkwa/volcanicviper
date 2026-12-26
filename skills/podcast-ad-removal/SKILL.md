@@ -169,6 +169,20 @@ Still look for ads, because a YouTube version can carry its own sponsor reads.
 
 Say in the final report that the audio came from YouTube.
 
+When the user asks for every remaining episode of such a show, preview the matches first and check that each video is the right one.
+
+```
+uv run --no-active --project /Users/mtm/pdev/taylormonacelli/steamysquirrel python /Users/mtm/pdev/taylormonacelli/steamysquirrel/youtube_batch.py <feed url> --slug <show slug> --dry-run
+```
+
+Run it again without `--dry-run` in the background to make the run directories and do steps 3 to 4 for every unprocessed episode.
+
+Review each transcript for ads as in step 5, then run steps 7 to 8 for each run directory with one command, passing `--range 0:0` when there is nothing to cut.
+
+```
+uv run --no-active --project /Users/mtm/pdev/taylormonacelli/steamysquirrel python /Users/mtm/pdev/taylormonacelli/steamysquirrel/finalize.py <run dir> --range 0:0
+```
+
 ## Step 3b: Write the episode metadata
 
 The Voice app on the Pixel reads the title, artist and album from ID3 tags embedded in the MP3, and it falls back to the filename when there are none.
