@@ -19,7 +19,6 @@ Skills encode reusable expertise so AI assistants apply consistent standards wit
 - `islandiguana` — search the Obsidian vault by YAML front matter using islandiguana and yq expressions
 - `justfile` — create a justfile with standard setup/test/teardown rules to orchestrate project tasks
 - `outline-headings` — reformat a vault note so every line sits under a short heading for Obsidian Outline: remove the TOC, head orphan text, move the abstract first, nest dated entries, and shorten long headings nothing links to
-- `pnpm` — use pnpm instead of npm for package management
 - `python-package` — scaffold a new Python package with pyproject.toml, hatchling, ruff, and --version support
 - `research-note` — create a cleaned research note from a rough question with an answer and search links
 - `thesourdoughjourney-method-check` — judge whether Tom Cucuzza's two-factor bulk fermentation method (from The Sourdough Journey) fits a sourdough recipe, and which way the error swings if not
