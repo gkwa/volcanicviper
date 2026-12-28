@@ -1,6 +1,6 @@
 ---
 name: search-local-books
-description: Search the local books expanded from EPUB into HTML for tips, techniques and recipes, choosing which books are relevant to the question first. Use when the user says "search local books", "search my books", "check the books", "what do my books say about" a topic, or asks to scour the local bread or baking books.
+description: Search the local books expanded from EPUB or PDF into HTML for tips, techniques and recipes, choosing which books are relevant to the question first. Use when the user says "search local books", "search my books", "check the books", "what do my books say about" a topic, or asks to scour the local bread or baking books.
 ---
 
 # Search local books
@@ -16,6 +16,24 @@ Read it on every run, because books get added.
 Saying "search local books" is permission to read that note.
 
 It is not permission to search the rest of the vault.
+
+## Adding a PDF book
+
+A PDF is searchable once it is converted to a single HTML file, the same shape as an expanded EPUB.
+
+Check the book list first, and if the title is already there, add only a `pdf:` line to its entry, so searches do not return every hit twice.
+
+Otherwise create `/Users/mtm/Downloads/<title>-html` and convert into it with Docker:
+
+```sh
+docker run --rm --volume "/Users/mtm/Downloads/<book>.pdf:/in/book.pdf:ro" --volume /Users/mtm/Downloads/<title>-html:/out minidocks/poppler sh -c "pdftohtml -q -i -noframes -enc UTF-8 /in/book.pdf /tmp/raw.html && sed -e 's/&#160;/ /g' -e 's/<br\\/>/ /g' -e 's/  */ /g' /tmp/raw.html > /out/index.html"
+```
+
+Add an entry to the book list matching the others, with a `pdf:` line in place of `epub:`.
+
+If the HTML has almost no words, the pages are scanned images, so say so in the entry.
+
+In a converted PDF, `<a name=N>` marks where PDF page N starts, so cite that page.
 
 ## Steps
 
