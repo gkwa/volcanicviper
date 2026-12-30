@@ -24,6 +24,14 @@ macOS stores accented filenames decomposed, so normalise both the link and the f
 
 Create a product note for any item that lacks one, and tag it `product`.
 
+Give a new product note a recipe search link, as other product notes have:
+
+```markdown
+## recipes using leeks
+
+[leeks recipes](<obsidian://search?query=tag:recipe "leeks">)
+```
+
 Price each product once, even when it appears under several names.
 
 Skip water and ice.
