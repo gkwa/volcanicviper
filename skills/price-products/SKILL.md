@@ -94,10 +94,4 @@ Do not push.
 
 ## Finish
 
-Ding once, when everything is done:
-
-```sh
-afplay --volume 3 /System/Library/Sounds/Glass.aiff
-```
-
 Report the lowest price and store for each product, and anything doubtful, out of stock or failed.
