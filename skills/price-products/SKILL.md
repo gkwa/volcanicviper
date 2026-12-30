@@ -38,9 +38,17 @@ Skip water and ice.
 
 ## Freshness
 
-Skip anything priced within the last month.
+Skip anything priced within `--max-age`, which defaults to `1mo`.
 
-A different window named in the request replaces the month.
+```
+/price-products --max-age 1w leeks, garlic
+```
+
+`--max-age` takes a compact duration, such as `10d`, `1w` or `3mo`.
+
+`--max-age 0d` searches everything again.
+
+A window said in words, such as "within the last two weeks", means the same as the switch.
 
 A date in a prices heading or in the Date column of a price table counts.
 
