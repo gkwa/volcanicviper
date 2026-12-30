@@ -78,8 +78,6 @@ Any higher status means the run could not start, so stop and report it.
 
 Chrome has to be open with the pinepossum extension loaded.
 
-Keep the Mac awake until the whole job is done, plus 30m, with the stay-awake skill, then release it.
-
 If a store shows a captcha or bot check, skip that store, carry on, and say so, so it can be cleared by hand.
 
 ## Write up
