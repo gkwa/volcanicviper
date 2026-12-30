@@ -18,6 +18,7 @@ Skills encode reusable expertise so AI assistants apply consistent standards wit
 - `social-to-imgur` — download a social media post thumbnail (Instagram, Facebook, or any yt-dlp-supported platform) and upload it to Imgur for a permanent URL
 - `islandiguana` — search the Obsidian vault by YAML front matter using islandiguana and yq expressions
 - `justfile` — create a justfile with standard setup/test/teardown rules to orchestrate project tasks
+- `link-product-variants` — link a product note and its variant notes to each other, then outline each touched note
 - `outline-headings` — reformat a vault note so every line sits under a short heading for Obsidian Outline: remove the TOC, head orphan text, move the abstract first, nest dated entries, and shorten long headings nothing links to
 - `python-package` — scaffold a new Python package with pyproject.toml, hatchling, ruff, and --version support
 - `research-note` — create a cleaned research note from a rough question with an answer and search links
